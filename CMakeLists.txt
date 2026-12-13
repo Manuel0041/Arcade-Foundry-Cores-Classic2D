@@ -99,7 +99,7 @@ target_link_libraries(outrun_board PUBLIC c2d_common)
 add_library(xboard_board STATIC src/xboard/board.cpp)
 target_link_libraries(xboard_board PUBLIC c2d_common)
 add_library(system32_board STATIC src/system32/board.cpp src/system32/video.cpp src/system32/v60_exec.cpp
-    src/runtime/eeprom93c46.cpp src/runtime/multipcm.cpp src/runtime/rf5c68.cpp src/runtime/v25/v25.cpp src/v60/native.cpp)
+    src/runtime/eeprom93c46.cpp src/runtime/multipcm.cpp src/runtime/rf5c68.cpp src/runtime/v25/v25.cpp src/v60/native.cpp src/v60/interp.cpp)
 target_link_libraries(system32_board PUBLIC c2d_common ymfm_opn)
 add_library(yboard_board STATIC src/yboard/board.cpp src/yboard/video.cpp)
 target_link_libraries(yboard_board PUBLIC c2d_common)

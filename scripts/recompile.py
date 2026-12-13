@@ -51,7 +51,10 @@ def main():
     if SETS[s] == "s32":
         run([exe("c2d_import"), s, os.path.abspath(args.rom), images])
         cmd = [exe("v60recomp"), os.path.join(images, f"{s}_main.bin"), gen, "--code", "000000-200000",
-               "--code", "f00000-1000000", "--name", s]
+               "--code", "f00000-1000000", "--name", s,
+               # The seeds only cover paths MAME's runs took; without speculation a
+               # player taking any other path hits "no recompiled code" and the core stops.
+               "--speculate"]
         seeds = os.path.join(ROOT, "seeds", f"{s}.v60")
         if os.path.exists(seeds):
             cmd += ["--seeds", seeds]

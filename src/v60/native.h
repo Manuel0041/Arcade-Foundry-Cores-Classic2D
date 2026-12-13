@@ -24,14 +24,15 @@ struct NativeEnv {
     // An interrupt is pending: run_native also returns after an instruction
     // that enables interrupts (UPDPSW, LDPR, RETIU, RETIS)
     bool irq_pending = false;
-    // Control reached an address with no recompiled code: a hard error
-    // (throws v60::Fatal naming it).
+    // Control reached an address with no recompiled code: runs that one
+    // instruction on the reference interpreter (v60::Interp) and counts it.
     virtual void miss(v60::Core &c);
     virtual ~NativeEnv() = default;
 };
 
 // Runs recompiled code from c's PC until env.count reaches env.limit (PC is
-// then the next instruction's) or control reaches an address with no code.
+// then the next instruction's) or control reaches an address with no code
+// (run_native returns after env.miss has run that instruction).
 void run_native(v60::Core &c, NativeEnv &env);
 // How many instructions were recompiled.
 uint64_t native_instructions();
